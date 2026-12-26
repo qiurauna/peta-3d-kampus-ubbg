@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://botbrfvhuh68y"]
+
+[ext_resource type="Script" uid="uid://b8gejlawp3vkn" path="res://scenes/marker.gd" id="1_hy4mp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umaji"]
+no_depth_test = true
+albedo_color = Color(0.64646333, 0.88372934, 0.9876923, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hy4mp"]
+radius = 4.0
+height = 8.0
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_plg8q"]
+no_depth_test = true
+albedo_color = Color(0.64705884, 0.88235295, 0.9882353, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ukjwh"]
+bottom_radius = 2.5
+height = 12.0
+radial_segments = 8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_plg8q"]
+radius = 8.0
+
+[node name="Marker" type="Node3D" unique_id=563528521]
+script = ExtResource("1_hy4mp")
+
+[node name="PinMesh" type="Node3D" parent="." unique_id=701341987]
+
+[node name="PinHead" type="MeshInstance3D" parent="PinMesh" unique_id=984605135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+material_override = SubResource("StandardMaterial3D_umaji")
+mesh = SubResource("SphereMesh_hy4mp")
+
+[node name="PinBody" type="MeshInstance3D" parent="PinMesh" unique_id=1994249066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+material_override = SubResource("StandardMaterial3D_plg8q")
+mesh = SubResource("CylinderMesh_ukjwh")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1446794441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20, 0)
+pixel_size = 0.002
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "A.I.O1 - MUSHOLLA"
+font_size = 10
+outline_size = 8
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1805655639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1215858681]
+shape = SubResource("SphereShape3D_plg8q")

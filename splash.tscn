@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cj2yw37jn3rkx"]
+
+[ext_resource type="Script" uid="uid://brr6obkw2se5y" path="res://splash.gd" id="1_50j67"]
+[ext_resource type="Texture2D" uid="uid://cosl23bk7wqur" path="res://bgloading/ubbg logoo.png" id="2_13jq6"]
+
+[node name="Splash" type="Control" unique_id=1608638898]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_50j67")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=953967860]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect" unique_id=1396916731]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 800.0
+offset_right = 680.0
+offset_bottom = 1200.0
+texture = ExtResource("2_13jq6")
+expand_mode = 1
+stretch_mode = 6

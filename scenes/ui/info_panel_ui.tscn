@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bh2mrwkxagwla"]
+
+[ext_resource type="Script" uid="uid://ccthkuhs7xqdf" path="res://scenes/ui/info_panel_ui.gd" id="1_ru2tn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ru2tn"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.93333334)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+
+[node name="InfoPanelUI" type="CanvasLayer" unique_id=300425352]
+script = ExtResource("1_ru2tn")
+
+[node name="Panel" type="Panel" parent="." unique_id=1284771084]
+custom_minimum_size = Vector2(0, 400)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_ru2tn")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1053715961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="DragHandle" type="ColorRect" parent="Panel/VBoxContainer" unique_id=640614208]
+custom_minimum_size = Vector2(40, 4)
+layout_mode = 2
+size_flags_horizontal = 4
+color = Color(0.8156863, 0.8156863, 0.8156863, 1)
+
+[node name="RoomTitle" type="Label" parent="Panel/VBoxContainer" unique_id=935948014]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "A.I.01 - MUSHOLLA"
+
+[node name="RoomDescription" type="RichTextLabel" parent="Panel/VBoxContainer" unique_id=1791021831]
+layout_mode = 2
+text = "Tempat beribadah umat muslim"
+
+[node name="ImageScroll" type="ScrollContainer" parent="Panel/VBoxContainer" unique_id=1331373825]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="ImageRow" type="HBoxContainer" parent="Panel/VBoxContainer/ImageScroll" unique_id=1906426561]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="RoomImage" type="TextureRect" parent="Panel/VBoxContainer/ImageScroll/ImageRow" unique_id=1840150269]
+custom_minimum_size = Vector2(140, 140)
+layout_mode = 2
+stretch_mode = 6

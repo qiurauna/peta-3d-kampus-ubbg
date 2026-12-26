@@ -1,0 +1,456 @@
+[gd_scene format=3 uid="uid://5lcfaywdq67c"]
+
+[ext_resource type="Script" uid="uid://gaml2tarpnb0" path="res://scenes/camera_rig.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://lef2sjhlv008" path="res://models/GEDUNG REKTORAT.glb" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dg6wvx50mp6y8" path="res://scenes/main.gd" id="1_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://botbrfvhuh68y" path="res://scenes/marker.tscn" id="2_jyhfs"]
+[ext_resource type="Script" uid="uid://bhjc8xkinyxwi" path="res://scenes/floor_manager.gd" id="2_sugp2"]
+[ext_resource type="Script" uid="uid://xt4u5svu7gaq" path="res://scenes/floor_buttons.gd" id="5_tefeu"]
+[ext_resource type="Script" uid="uid://dgivta3kop2ar" path="res://scenes/floor_menu.gd" id="6_trceg"]
+[ext_resource type="Texture2D" uid="uid://b480xb2yjmj2c" path="res://ui_assets/fab_plus.png" id="7_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://dm2ntj22empjb" path="res://ui_assets/container.png" id="8_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://divbwfuhc04si" path="res://ui_assets/btn_1.png" id="9_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://dhye23e8fs4mu" path="res://ui_assets/btn_2.png" id="10_muem4"]
+[ext_resource type="Texture2D" uid="uid://woo16voilr77" path="res://ui_assets/btn_3.png" id="11_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://c5afcdw31igaa" path="res://ui_assets/btn_search.png" id="12_0ld40"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_trceg"]
+sky_top_color = Color(0.5411765, 0.5411765, 0.5411765, 1)
+sky_horizon_color = Color(0.6901961, 0.6901961, 0.6901961, 1)
+ground_bottom_color = Color(0.3529412, 0.3529412, 0.3529412, 1)
+ground_horizon_color = Color(0.5411765, 0.5411765, 0.5411765, 1)
+
+[sub_resource type="Sky" id="Sky_0wfyh"]
+sky_material = SubResource("ProceduralSkyMaterial_trceg")
+
+[sub_resource type="Environment" id="Environment_sugp2"]
+background_mode = 2
+background_color = Color(0.44678152, 0.81133044, 0.90307474, 1)
+sky = SubResource("Sky_0wfyh")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.1
+
+[node name="Main" type="Node3D" unique_id=156030779]
+script = ExtResource("1_tbgi4")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=595292571]
+environment = SubResource("Environment_sugp2")
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=87364727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 162.2, 0)
+script = ExtResource("1_0wfyh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CameraRig" unique_id=130666312]
+transform = Transform3D(0.8660254, 0.28678823, -0.40957603, 0, 0.81915206, 0.57357645, 0.5, -0.49673176, 0.7094065, 1.4, -162.2, 0)
+
+[node name="FillLight" type="DirectionalLight3D" parent="CameraRig" unique_id=1015802844]
+transform = Transform3D(-0.8660254, -0.17101008, 0.46984637, 0, 0.9396926, 0.34202012, -0.50000006, 0.2961981, -0.81379765, 1.4, -162.2, 0)
+light_energy = 0.4
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=191133833]
+transform = Transform3D(1, 0, 0, 0, 0.9568136, 0.2907022, 0, -0.2907022, 0.9568136, 0, 0, 427.7)
+current = true
+
+[node name="CameraLight" type="SpotLight3D" parent="CameraRig/Camera3D" unique_id=118340709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.30918, -246.92729)
+visible = false
+light_color = Color(1, 0.9529412, 0.8666667, 1)
+light_energy = 10.0
+spot_range = 300.0
+
+[node name="Markers" type="Node3D" parent="." unique_id=759895913]
+
+[node name="Lantai1" type="Node3D" parent="Markers" unique_id=895141133]
+visible = false
+
+[node name="Musholla" parent="Markers/Lantai1" unique_id=563528521 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.05716, 1.7526588, -48.513176)
+room_title = "Musholla"
+room_description = "Tempat buat beribadah umat muslim"
+photo_paths = ["res://photos/lantai1/musholla.jpg"]
+
+[node name="Prodi Bahasa Inggris" parent="Markers/Lantai1" unique_id=1195391748 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.42058, 1.7526588, -60.65552)
+room_title = "Prodi Bahasa Inggris"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI BHASA INGGRIS.jpg"]
+
+[node name="Prodi PGSD" parent="Markers/Lantai1" unique_id=826457400 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.794193, 1.7526588, -60.65552)
+room_title = "Prodi PGSD"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI PGSD.jpg"]
+
+[node name="Prodi Bahasa Indonesia" parent="Markers/Lantai1" unique_id=1885995569 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.602116, 1.7526588, -60.65552)
+room_title = "Prodi Bahasa Indonesia"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG PRODI BAHASA INDONESIA.jpg"]
+
+[node name="Prodi PGPAUD" parent="Markers/Lantai1" unique_id=753604802 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.055397, 1.7526588, -60.65552)
+room_title = "Prodi PGPaud"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI PGPAUD.jpg"]
+
+[node name="Prodi Penjaskesrek" parent="Markers/Lantai1" unique_id=110707124 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.063995, 1.7526588, -60.65552)
+room_title = "Prodi Penjaskesrek"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI PENJASKESREK.jpg"]
+
+[node name="Prodi Matematika" parent="Markers/Lantai1" unique_id=1199929682 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.47101, 1.7526588, -60.65552)
+room_title = "Prodi Matematika"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI MATEMATIKA.jpg"]
+
+[node name="Ruang UPT MBKM" parent="Markers/Lantai1" unique_id=1507033234 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -49.42016, 1.7526588, -89.50368)
+room_title = "Ruang UPT MBKM"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG UPT MBKM.jpg"]
+
+[node name="Ruang Bimbingan" parent="Markers/Lantai1" unique_id=539751809 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.293015, 1.7526588, -89.50368)
+room_title = "Ruang Bimbingan"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG BIMBINGAN.jpg"]
+
+[node name="Ruang Bimbingan Konseling" parent="Markers/Lantai1" unique_id=1311645381 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.702225, 1.7526588, -85.0622)
+room_title = "Ruang Bimbingan Konseling"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG BIMBINGAN KONSELING.jpg"]
+
+[node name="Ruang Bimbingan Mahasiswa" parent="Markers/Lantai1" unique_id=1177512141 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -101.32342, 1.7526588, -89.50368)
+room_title = "Ruang Bimbingan Mahasiswa"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG BIMBINGAN MAHASISWA.jpg"]
+
+[node name="Ruang Lab Riset" parent="Markers/Lantai1" unique_id=1759419972 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.53432, 1.7526588, -118.36263)
+room_title = "Ruang Lab Riset"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/Ruang Lab Riset.jpg"]
+
+[node name="UPT Bahasa" parent="Markers/Lantai1" unique_id=826931729 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.999912, 1.7526588, -61.8437)
+room_title = "UPT Bahasa"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/UPT BAHASA.jpg"]
+
+[node name="Ruang HUMAS" parent="Markers/Lantai1" unique_id=1116968948 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.999912, 1.7526588, -102.44211)
+room_title = "Ruang HUMAS"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/kreatif humas.jpg"]
+
+[node name="Ruang K3" parent="Markers/Lantai1" unique_id=1663084191 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.43405, 1.7526588, -117.28882)
+room_title = "Ruang K3"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG K3.jpg"]
+
+[node name="Prodi IPA" parent="Markers/Lantai1" unique_id=560449503 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.35077, 1.7526588, -117.28882)
+room_title = "Prodi IPA"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/PRODI IPA.jpg"]
+
+[node name="Ruang Kepegawaian" parent="Markers/Lantai1" unique_id=1290271546 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.384123, 1.7526588, -81.751205)
+room_title = "Ruang Kepegawaian"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/Ruang Kepegawaian.jpg"]
+
+[node name="Lantai2" type="Node3D" parent="Markers" unique_id=1441070338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.7081, 3.893242, 9.510483)
+visible = false
+
+[node name="Ruang Rektor" parent="Markers/Lantai2" unique_id=1213571997 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.09908, 41.286217, -100.83748)
+room_title = "Ruang Rektor"
+photo_paths = ["res://photos/lantai2/dalam runagan rektor.jpg", "res://photos/lantai2/dalam ruangan rektor.jpg"]
+
+[node name="Dekan FSTIK" parent="Markers/Lantai2" unique_id=1162656035 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 170.67113, 41.532764, -100.78693)
+room_title = "Ruang Dekan FSTIK"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG DEKAN FSTIK.jpg"]
+
+[node name="Ruang LPM" parent="Markers/Lantai2" unique_id=150945834 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 146.92891, 41.532764, -100.99557)
+room_title = "Ruang LPM"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG LPM.jpg"]
+
+[node name="Ruang Dekan" parent="Markers/Lantai2" unique_id=1083272507 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.76254, 41.532764, -100.86664)
+room_title = "Ruang Dekan"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG DEKAN.jpg", "res://photos/lantai2/DALAMNYA RUANG DEKAN.jpg"]
+
+[node name="Ruangan WAREK I" parent="Markers/Lantai2" unique_id=118005092 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.76254, 41.532764, -48.58122)
+room_title = "Ruang WAREK I"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG WAREK 1.jpg"]
+
+[node name="Ruang Rapat Senat" parent="Markers/Lantai2" unique_id=1657142026 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 83.57169, 41.532764, -50.098305)
+room_title = "Ruang Rapat Senat"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/ruang rapat senat.jpg", "res://photos/lantai2/ruang rapat senat 2.jpg"]
+
+[node name="Wakil Dekan II" parent="Markers/Lantai2" unique_id=706350007 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.50905, 41.532764, -75.969025)
+room_title = "Ruangan Wakil Dekan II"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/ruang wakil dekan 2.jpg"]
+
+[node name="Wakil Dekan I" parent="Markers/Lantai2" unique_id=1831352386 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.46322, 41.532764, -102.01046)
+room_title = "Ruangan Wakil Dekan I"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/ruang wakil dekan satu.jpg"]
+
+[node name="Ruangan LPPM" parent="Markers/Lantai2" unique_id=1910951113 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.84407, 41.532764, -101.48996)
+room_title = "Ruang LPPM"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG LPPM.jpg"]
+
+[node name="Ruangan Ketua Yayasan" parent="Markers/Lantai2" unique_id=1051920204 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.60475, 41.532764, -127.276596)
+room_title = "Ruangan Ketua Yayasan"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/ruang ketua yayasan.jpg"]
+
+[node name="Ruangan Warek II" parent="Markers/Lantai2" unique_id=2098423794 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.72188, 41.532764, -126.03449)
+room_title = "Ruangan Warek II"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG WAREK 2.jpg"]
+
+[node name="Lobi Rektor" parent="Markers/Lantai2" unique_id=323477783 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 156.27051, 41.532764, -125.25251)
+room_title = "Lobi Rektor"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG TUNGGU REKTOR.jpg"]
+
+[node name="Ruangan Sekre Rektor" parent="Markers/Lantai2" unique_id=583745591 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.49323, 41.532764, -125.78193)
+room_title = "Ruangan Sekre Rektor"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/RUANG SEKRE REKTOR.jpg", "res://photos/lantai2/ruangan sekre rektor.jpg"]
+
+[node name="Pembina Yayasan" parent="Markers/Lantai2" unique_id=100125309 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.11073, 41.532764, -126.41948)
+room_title = "Pembina Yayasan"
+room_description = "
+"
+photo_paths = ["res://photos/lantai2/ruangan pembina yayasan.jpg"]
+
+[node name="Lantai3" type="Node3D" parent="Markers" unique_id=372139393]
+
+[node name="Ruang Persiapan Pentas" parent="Markers/Lantai3" unique_id=1145186128 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.75836, 73.857735, -112.61291)
+room_title = "Ruang Persiapan Pentas"
+room_description = "
+"
+photo_paths = ["res://photos/lantai3/RUANG PERSIAPAN PENTAS.jpg"]
+
+[node name="Plenary Hall" parent="Markers/Lantai3" unique_id=158295959 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22912979, 73.857735, -71.30829)
+room_title = "Plenary Hall"
+room_description = "
+"
+photo_paths = ["res://photos/lantai3/plenary hall.jpg", "res://photos/lantai3/PLENARY HALL 1.jpg", "res://photos/lantai3/plenary hall 2.jpg", "res://photos/lantai3/PLENARU HALL 2.jpg"]
+
+[node name="AULA" parent="Markers/Lantai3" unique_id=137930492 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.50684, 73.857735, -103.25394)
+room_title = "AULA"
+room_description = "
+"
+photo_paths = ["res://photos/lantai3/AULA.jpg", "res://photos/lantai3/AULA MINI.jpg"]
+
+[node name="Control Room" parent="Markers/Lantai3" unique_id=57525275 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 115.323746, 73.857735, -57.255535)
+room_title = "Control Room"
+room_description = "
+"
+photo_paths = ["res://photos/lantai3/RUANG OPERATOR.jpg"]
+
+[node name="FloorManager" type="Node" parent="." unique_id=395178767]
+script = ExtResource("2_sugp2")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=944665406]
+
+[node name="FloorButtons" type="HBoxContainer" parent="UI" unique_id=2066002226]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_right = 217.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/separation = 100
+script = ExtResource("5_tefeu")
+
+[node name="BtnLantai1" type="Button" parent="UI/FloorButtons" unique_id=1052059886]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "LANTAI 1
+"
+
+[node name="BtnLantai2" type="Button" parent="UI/FloorButtons" unique_id=1886468813]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "LANTAI 2
+"
+
+[node name="BtnLantai3" type="Button" parent="UI/FloorButtons" unique_id=1144184417]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "LANTAI 3"
+
+[node name="FloorMenu" type="Control" parent="UI" unique_id=1799957328]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_trceg")
+
+[node name="FabButton" type="TextureButton" parent="UI/FloorMenu" unique_id=1713157199]
+custom_minimum_size = Vector2(56, 56)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 40.0
+offset_right = -21.0
+offset_bottom = 299.0
+grow_horizontal = 0
+texture_normal = ExtResource("7_a8y0u")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="OptionsPanelBg" type="TextureRect" parent="UI/FloorMenu" unique_id=2044047697]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 789.0
+offset_bottom = 260.0
+texture = ExtResource("8_jkv2x")
+expand_mode = 1
+
+[node name="OptionsPanel" type="Control" parent="UI/FloorMenu/OptionsPanelBg" unique_id=1385993486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 151.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Btn1" type="TextureButton" parent="UI/FloorMenu/OptionsPanelBg/OptionsPanel" unique_id=682777321]
+custom_minimum_size = Vector2(240, 240)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -30.0
+offset_right = -680.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("9_jbj1t")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Btn2" type="TextureButton" parent="UI/FloorMenu/OptionsPanelBg/OptionsPanel" unique_id=1942534245]
+custom_minimum_size = Vector2(230, 230)
+layout_mode = 1
+offset_left = 170.0
+offset_top = -32.0
+offset_right = 400.0
+offset_bottom = 208.0
+texture_normal = ExtResource("10_muem4")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Btn3" type="TextureButton" parent="UI/FloorMenu/OptionsPanelBg/OptionsPanel" unique_id=648311399]
+custom_minimum_size = Vector2(220, 220)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 360.0
+offset_top = -20.0
+offset_right = -320.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("11_dp3eg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSearch" type="TextureButton" parent="UI/FloorMenu/OptionsPanelBg/OptionsPanel" unique_id=2080068037]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 510.0
+offset_top = -52.0
+offset_right = -113.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("12_0ld40")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="GEDUNG REKTORAT" parent="." unique_id=1982007316 instance=ExtResource("1_o5qli")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
