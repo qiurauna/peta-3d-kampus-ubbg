@@ -37,6 +37,8 @@ static var hint_layer: CanvasLayer = null
 static var hint_panel: PanelContainer = null
 static var hint_tween: Tween = null
 static var hint_dismissed: bool = false
+# Waktu ketukan terakhir yang mengenai sebuah pin (dibaca kamera)
+static var last_tap_msec: int = 0
 
 func _ready():
 	base_y = pin_mesh.position.y
@@ -98,6 +100,8 @@ func _on_input_event(_camera, event, _pos, _normal, _shape_idx):
 		pressing = false
 		# Hanya dianggap ketukan kalau jari hampir tidak bergeser
 		if event.position.distance_to(press_pos) <= TAP_MAX_MOVE:
+			# Beri tahu kamera bahwa ketukan ini mengenai pin (bukan area kosong)
+			last_tap_msec = Time.get_ticks_msec()
 			_trigger_click()
 
 func _trigger_click():

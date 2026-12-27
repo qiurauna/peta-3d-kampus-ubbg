@@ -3,6 +3,7 @@ extends CanvasLayer
 const PEEK := 60.0
 const GAP := 20
 const ORANGE := Color("#E8601C")
+const TAP_MOVE := 16.0
 
 var sheet: PanelContainer
 var badge_label: Label
@@ -15,6 +16,7 @@ var overlay: Control
 var dots_row: HBoxContainer
 var counter_pill: PanelContainer
 var counter_label: Label
+var viewer: Node = null
 
 var photo_count: int = 0
 var page_w: float = 0.0
@@ -22,6 +24,14 @@ var current_page: int = -1
 var tween: Tween
 var snap_tween: Tween
 var closing: bool = false
+
+# Foto ruangan yang sedang tampil (untuk dibuka layar penuh saat diketuk)
+var photo_textures: Array = []
+
+# Denah lantai (halaman terakhir di carousel)
+var denah_tex: Texture2D = null
+var denah_pos: Vector2 = Vector2(-1, -1)
+var denah_page: int = -1
 
 # Untuk tarik naik-turun panel
 var dragging: bool = false
@@ -31,8 +41,11 @@ var drag_vel: float = 0.0
 var expanded_y: float = 0.0
 var collapsed_y: float = 0.0
 
-# Untuk geser foto (carousel)
+# Untuk geser foto (carousel) dan ketukan
 var car_dragging: bool = false
+var car_pressing: bool = false
+var car_moved: bool = false
+var car_start_pos: Vector2 = Vector2.ZERO
 var car_start_x: float = 0.0
 var car_start_row_x: float = 0.0
 var car_last_x: float = 0.0
@@ -49,6 +62,9 @@ func _ready():
 	_build_ui()
 	sheet.visible = false
 	set_process(false)
+	# Penampil layar penuh untuk foto dan denah (dibuat otomatis, tidak perlu Autoload)
+	viewer = DenahViewer.new()
+	get_tree().root.add_child.call_deferred(viewer)
 
 # Dipanggil kamera: sentuhan di atas panel tidak memutar peta
 func blocks_point(pos: Vector2) -> bool:
@@ -69,7 +85,7 @@ func show_info(title: String, description: String, photos: Array = [], floor_num
 		badge_label.text = "Lantai %d • Gedung A" % floor_number
 	else:
 		badge_label.text = "Gedung A"
-	_load_photos(photos)
+	_load_photos(photos, floor_number, title)
 	sheet.offset_top = 0.0
 	sheet.offset_bottom = 0.0
 	sheet.modulate.a = 0.0
@@ -111,6 +127,7 @@ func _clear_photos():
 	if snap_tween:
 		snap_tween.kill()
 	car_dragging = false
+	car_pressing = false
 	image_row.position.x = 0.0
 	for c in image_row.get_children():
 		image_row.remove_child(c)
@@ -119,8 +136,11 @@ func _clear_photos():
 		dots_row.remove_child(c)
 		c.queue_free()
 	photo_count = 0
+	photo_textures = []
+	denah_tex = null
+	denah_page = -1
 
-func _load_photos(photos: Array):
+func _load_photos(photos: Array, floor_number: int, title: String):
 	_clear_photos()
 	current_page = -1
 	var textures: Array = []
@@ -131,7 +151,22 @@ func _load_photos(photos: Array):
 		var tex = load(path)
 		if tex is Texture2D:
 			textures.append(tex)
+	photo_textures = textures
+
+	# Denah lantai = halaman terakhir, hanya kalau ruangan ini punya titik di denah
+	var dp: Vector2 = DenahData.find_pos(floor_number, title)
+	if dp.x >= 0.0:
+		var dpath: String = DenahData.image_path(floor_number)
+		if dpath != "":
+			var dt = load(dpath)
+			if dt is Texture2D:
+				denah_tex = dt
+				denah_pos = dp
+
 	photo_count = textures.size()
+	if denah_tex != null:
+		photo_count += 1
+		denah_page = photo_count - 1
 	photo_area.visible = photo_count > 0
 	if photo_count == 0:
 		return
@@ -147,13 +182,21 @@ func _load_photos(photos: Array):
 		frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
 		frame.mouse_filter = Control.MOUSE_FILTER_PASS
 		frame.add_theme_stylebox_override("panel", _box(Color.WHITE, 36, 0, 0))
+		@warning_ignore("shadowed_variable_base_class")
 		var tr = TextureRect.new()
 		tr.texture = tex
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		tr.mouse_filter = Control.MOUSE_FILTER_PASS
 		frame.add_child(tr)
+		# Petunjuk kecil bahwa foto bisa diketuk (hapus 3 baris ini kalau tidak mau)
+		var hint_layer = Control.new()
+		hint_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_child(hint_layer)
+		hint_layer.add_child(_make_zoom_hint())
 		image_row.add_child(frame)
+	if denah_tex != null:
+		image_row.add_child(_make_denah_frame(denah_tex, denah_pos, photo_h))
 	if photo_count > 1:
 		for i in photo_count:
 			var d = Panel.new()
@@ -164,6 +207,55 @@ func _load_photos(photos: Array):
 	dots_row.visible = photo_count > 1
 	image_row.position.x = 0.0
 	_set_page(0)
+
+# Label kecil "Ketuk untuk memperbesar" di pojok kiri atas foto
+func _make_zoom_hint() -> Control:
+	var hint = PanelContainer.new()
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.add_theme_stylebox_override("panel", _box(Color(0, 0, 0, 0.55), 20, 16, 6))
+	var hl = _lbl("Ketuk untuk memperbesar", 20, Color.WHITE)
+	hl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hint.add_child(hl)
+	hint.position = Vector2(28, 24)
+	return hint
+
+# Halaman denah: gambar denah lengkap + pin di ruangan yang dipilih
+func _make_denah_frame(tex: Texture2D, pos: Vector2, photo_h: float) -> Control:
+	var frame = PanelContainer.new()
+	frame.custom_minimum_size = Vector2(page_w, photo_h)
+	frame.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	frame.mouse_filter = Control.MOUSE_FILTER_PASS
+	frame.add_theme_stylebox_override("panel", _box(Color.WHITE, 36, 0, 0))
+	@warning_ignore("shadowed_variable_base_class")
+	var tr = TextureRect.new()
+	tr.texture = tex
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
+	tr.mouse_filter = Control.MOUSE_FILTER_PASS
+	frame.add_child(tr)
+	var dlayer = Control.new()
+	dlayer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(dlayer)
+	var pin = DenahPin.new()
+	pin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Posisi dihitung dari kanvas denah 1024 x 768
+	pin.position = pos * (page_w / 1024.0) - Vector2(0, pin.lift)
+	dlayer.add_child(pin)
+	dlayer.add_child(_make_zoom_hint())
+	return frame
+
+func _open_denah():
+	if denah_tex == null or viewer == null or not is_instance_valid(viewer):
+		return
+	viewer.open(denah_tex, denah_pos, title_label.text)
+
+# Foto biasa dibuka layar penuh tanpa pin
+func _open_photo(index: int):
+	if index < 0 or index >= photo_textures.size():
+		return
+	if viewer == null or not is_instance_valid(viewer):
+		return
+	viewer.open(photo_textures[index], Vector2(-1, -1), title_label.text)
 
 func _set_page(p: int):
 	current_page = p
@@ -181,37 +273,49 @@ func _process(_delta):
 		if p != current_page:
 			_set_page(p)
 
-# ---------- Geser foto: 1 geseran = 1 foto ----------
+# ---------- Geser foto: 1 geseran = 1 foto, ketuk foto atau denah = buka layar penuh ----------
 func _on_car_input(event):
-	if photo_count < 2:
+	if photo_count < 1:
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			car_dragging = true
-			if snap_tween:
-				snap_tween.kill()
-			car_start_x = event.position.x
-			car_start_row_x = image_row.position.x
-			car_last_x = event.position.x
-			car_last_t = Time.get_ticks_msec() / 1000.0
-			car_vel = 0.0
-		elif car_dragging:
+			car_pressing = true
+			car_moved = false
+			car_start_pos = event.position
+			if photo_count > 1:
+				car_dragging = true
+				if snap_tween:
+					snap_tween.kill()
+				car_start_x = event.position.x
+				car_start_row_x = image_row.position.x
+				car_last_x = event.position.x
+				car_last_t = Time.get_ticks_msec() / 1000.0
+				car_vel = 0.0
+		elif car_pressing:
+			car_pressing = false
+			var was_dragging = car_dragging
 			car_dragging = false
-			_car_release(event.position.x)
-	elif event is InputEventMouseMotion and car_dragging:
-		var now = Time.get_ticks_msec() / 1000.0
-		var dt = max(now - car_last_t, 0.001)
-		car_vel = lerp(car_vel, (event.position.x - car_last_x) / dt, 0.4)
-		car_last_x = event.position.x
-		car_last_t = now
-		var min_x = -(photo_count - 1) * (page_w + GAP)
-		var x = car_start_row_x + (event.position.x - car_start_x)
-		# Efek tarik karet di ujung
-		if x > 0.0:
-			x *= 0.35
-		elif x < min_x:
-			x = min_x + (x - min_x) * 0.35
-		image_row.position.x = x
+			if was_dragging:
+				_car_release(event.position.x)
+			if not car_moved:
+				if denah_tex != null and current_page == denah_page:
+					_open_denah()
+				elif current_page >= 0 and current_page < photo_textures.size():
+					_open_photo(current_page)
+	elif event is InputEventMouseMotion and car_pressing:
+		if event.position.distance_to(car_start_pos) > TAP_MOVE:
+			car_moved = true
+		if car_dragging:
+			var now = Time.get_ticks_msec() / 1000.0
+			var dt = max(now - car_last_t, 0.001)
+			car_vel = lerp(car_vel, (event.position.x - car_last_x) / dt, 0.4)
+			car_last_x = event.position.x
+			car_last_t = now
+			var min_x = -(photo_count - 1) * (page_w + GAP)
+			var x = car_start_row_x + (event.position.x - car_start_x)
+			# Tidak ada gerakan melewati foto pertama atau terakhir
+			x = clampf(x, min_x, 0.0)
+			image_row.position.x = x
 
 func _car_release(end_x: float):
 	var stride = page_w + GAP

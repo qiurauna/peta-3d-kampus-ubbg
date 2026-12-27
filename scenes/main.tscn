@@ -65,12 +65,10 @@ spot_range = 300.0
 [node name="Markers" type="Node3D" parent="." unique_id=759895913]
 
 [node name="Lantai1" type="Node3D" parent="Markers" unique_id=895141133]
-visible = false
 
 [node name="Musholla" parent="Markers/Lantai1" unique_id=563528521 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.05716, 1.7526588, -48.513176)
 room_title = "Musholla"
-room_description = "Tempat buat beribadah umat muslim"
 photo_paths = ["res://photos/lantai1/musholla.jpg"]
 
 [node name="Prodi Bahasa Inggris" parent="Markers/Lantai1" unique_id=1195391748 instance=ExtResource("2_jyhfs")]
@@ -128,6 +126,13 @@ room_title = "Ruang Bimbingan"
 room_description = "
 "
 photo_paths = ["res://photos/lantai1/RUANG BIMBINGAN.jpg"]
+
+[node name="Ruang HMP" parent="Markers/Lantai1" unique_id=1330954685 instance=ExtResource("2_jyhfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.293015, 1.7526588, -117.431404)
+room_title = "Ruang HMP"
+room_description = "
+"
+photo_paths = ["res://photos/lantai1/RUANG HMP.jpg"]
 
 [node name="Ruang Bimbingan Konseling" parent="Markers/Lantai1" unique_id=1311645381 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 89.702225, 1.7526588, -85.0622)
@@ -213,7 +218,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.76254, 41.532764, -100.86
 room_title = "Ruang Dekan"
 room_description = "
 "
-photo_paths = ["res://photos/lantai2/RUANG DEKAN.jpg", "res://photos/lantai2/DALAMNYA RUANG DEKAN.jpg"]
+photo_paths = ["res://photos/lantai2/RUANG DEKAN.jpg"]
 
 [node name="Ruangan WAREK I" parent="Markers/Lantai2" unique_id=118005092 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 121.76254, 41.532764, -48.58122)
@@ -271,12 +276,12 @@ room_description = "
 "
 photo_paths = ["res://photos/lantai2/RUANG TUNGGU REKTOR.jpg"]
 
-[node name="Ruangan Sekre Rektor" parent="Markers/Lantai2" unique_id=583745591 instance=ExtResource("2_jyhfs")]
+[node name="Ruangan Sekretaris Rektor" parent="Markers/Lantai2" unique_id=583745591 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 196.49323, 41.532764, -125.78193)
-room_title = "Ruangan Sekre Rektor"
+room_title = "Ruangan Sekretaris Rektor"
 room_description = "
 "
-photo_paths = ["res://photos/lantai2/RUANG SEKRE REKTOR.jpg", "res://photos/lantai2/ruangan sekre rektor.jpg"]
+photo_paths = ["res://photos/lantai2/RUANG SEKRE REKTOR.jpg"]
 
 [node name="Pembina Yayasan" parent="Markers/Lantai2" unique_id=100125309 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.11073, 41.532764, -126.41948)
@@ -286,6 +291,7 @@ room_description = "
 photo_paths = ["res://photos/lantai2/ruangan pembina yayasan.jpg"]
 
 [node name="Lantai3" type="Node3D" parent="Markers" unique_id=372139393]
+visible = false
 
 [node name="Ruang Persiapan Pentas" parent="Markers/Lantai3" unique_id=1145186128 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112.75836, 73.857735, -112.61291)
@@ -299,7 +305,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22912979, 73.857735, -71.3
 room_title = "Plenary Hall"
 room_description = "
 "
-photo_paths = ["res://photos/lantai3/plenary hall.jpg", "res://photos/lantai3/PLENARY HALL 1.jpg", "res://photos/lantai3/plenary hall 2.jpg", "res://photos/lantai3/PLENARU HALL 2.jpg"]
+photo_paths = ["res://photos/lantai3/plenary hall.jpg", "res://photos/lantai3/plenary hall 2.jpg", "res://photos/lantai3/PLENARY HALL 1.jpg", "res://photos/lantai3/PLENARU HALL 2.jpg"]
 
 [node name="AULA" parent="Markers/Lantai3" unique_id=137930492 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 167.50684, 73.857735, -103.25394)
