@@ -16,7 +16,7 @@ const ROOMS := {
 		[["bimbingan konseling", "konseling"], Vector2(818, 245)],
 		[["humas"], Vector2(421, 316)],
 		[["kepegawaian"], Vector2(412, 440)],
-		[["upt bahasa"], Vector2(428, 539)],
+		[["upt pengembangan bahasa asing"], Vector2(428, 539)],
 		[["matematika"], Vector2(50, 450)],
 		[["penjaskes"], Vector2(147, 450)],
 		[["paud"], Vector2(242, 450)],

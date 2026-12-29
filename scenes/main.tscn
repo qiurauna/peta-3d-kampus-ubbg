@@ -155,9 +155,9 @@ room_description = "
 "
 photo_paths = ["res://photos/lantai1/Ruang Lab Riset.jpg"]
 
-[node name="UPT Bahasa" parent="Markers/Lantai1" unique_id=826931729 instance=ExtResource("2_jyhfs")]
+[node name="UPT Pengembangan Bahasa Asing" parent="Markers/Lantai1" unique_id=826931729 instance=ExtResource("2_jyhfs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.999912, 1.7526588, -61.8437)
-room_title = "UPT Bahasa"
+room_title = "UPT Pengembangan Bahasa Asing"
 room_description = "
 "
 photo_paths = ["res://photos/lantai1/UPT BAHASA.jpg"]

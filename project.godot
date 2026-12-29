@@ -25,6 +25,7 @@ SearchPanel="*uid://cvf0piou53jhr"
 HomeButton="*uid://1dmglo5jmrsy"
 GuideButton="*uid://hm1bx5it7we5"
 BackHandler="*uid://cvlqsqrrsf2ag"
+Watermark="*uid://dkraxqejv4kn7"
 
 [display]
 
